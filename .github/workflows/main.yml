@@ -20,7 +20,7 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: shellcheck
         run: shellcheck install.sh configure.sh
       - name: bash 3.2 compatible syntax (macOS)
@@ -52,7 +52,7 @@ jobs:
     name: Invalid version is rejected
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: fdb
         uses: ./
         continue-on-error: true
@@ -67,7 +67,7 @@ jobs:
     name: Default version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Install FoundationDB
         id: fdb
         uses: ./
@@ -89,7 +89,7 @@ jobs:
     name: Corrupted download is rejected
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Serve packages with a wrong checksum
         run: |
           dir="$RUNNER_TEMP/mirror/7.3.81"
@@ -118,7 +118,7 @@ jobs:
     name: Missing version fails fast
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: install.sh fails with "not found", without retrying
         env:
           FDB_VERSION: "7.3.9999"
@@ -138,7 +138,7 @@ jobs:
     name: Release without an Apple silicon package fails cleanly
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: install.sh fails with "only ships an Intel macOS package"
         env:
           FDB_VERSION: "6.3.25"
@@ -161,7 +161,7 @@ jobs:
     env:
       FDB_REQUIRE_CHECKSUM: "true"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Install FoundationDB
         uses: ./
         with:
@@ -179,7 +179,7 @@ jobs:
     name: Chained fdbcli commands are rejected
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: configure.sh fails with "Invalid configure"
         env:
           FDB_CONFIGURE: "ssd; writemode on"
@@ -196,7 +196,7 @@ jobs:
     name: Unavailable database fails after wait-timeout
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Install FoundationDB
         uses: ./
         with:
@@ -234,7 +234,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends curl ca-certificates adduser
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Runs as root, without sudo
         run: |
           test "$(id -u)" -eq 0
@@ -267,7 +267,7 @@ jobs:
     env:
       FDB_REQUIRE_CHECKSUM: "true"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       # configure would fail without a cluster: it has to be skipped on Linux.
       - name: Install FoundationDB
         id: fdb
@@ -310,7 +310,7 @@ jobs:
     name: Invalid server value is rejected
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: install.sh fails with "Invalid server"
         env:
           FDB_VERSION: "7.4.11"
@@ -366,7 +366,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Install FoundationDB
         id: fdb
